@@ -60,6 +60,8 @@ Cada script se puede ejecutar varias veces sin duplicar configuración.
 
 ![Log del balanceador](img/lb.png)  
 
+![WordPress funcionando](img/wp.png)  
+
 ## 4. Reinicio del clúster Galera
 
 Si se apagan todas las máquinas, el clúster hay que arrancarlo a mano:
@@ -71,8 +73,18 @@ Si se apagan todas las máquinas, el clúster hay que arrancarlo a mano:
 
 ## 5. Problemas encontrados
 
+**Problema:** el navegador mostraba `ERR_TOO_MANY_REDIRECTS` al entrar en http://localhost:8080. El log del balanceador mostraba respuestas `301` generadas por WordPress (`X-Redirect-By: WordPress`).
+ 
+**Solución:** se fijó el `Host` con el puerto al principio de `wp-config.php`. Lo hace el script `nfs.sh`.
+ 
+```php
+$_SERVER['HTTP_HOST'] = 'localhost:8080';
+```
 
+![error](img/error.png)  
 
 ## 6. Bibliografía y uso de IA
 
-
+- WP-CLI: https://wp-cli.org/
+- Material del módulo IAW
+- Apoyo de Claude en errores y script
