@@ -32,15 +32,33 @@ Después del vagrant up, WordPress está disponible en http://localhost:8080.
 
 Las máquinas se crean en este orden: nodos Galera, HAProxy, NFS, servidores web y balanceador, para que cada una encuentre lo que necesita.
 
+![Estado de las máquinas](img/status.png)
+
 ## 3. Instalaciones y configuraciones
 
 Cada script se puede ejecutar varias veces sin duplicar configuración.
 
 - **scripts/db.sh**: instala MariaDB y Galera, configura el nodo (solo escucha en la red interna) y el nodo 1 arranca el clúster y crea la base de datos y los usuarios. El usuario de WordPress solo puede conectarse desde la IP de HAProxy.
+
+![Estado del clúster](img/galera.png)
+
 - **scripts/haproxy.sh**: reparte las conexiones por turnos (`roundrobin`) y comprueba el estado de cada nodo con `mysql-check`.
+
+![Conexiones repartidas](img/haproxy.png)  
+
+![Acceso denegado a un nodo](img/denegado.png)  
+
 - **scripts/nfs.sh**: configura PHP-FPM por TCP (solo acepta a los dos servidores web), instala WordPress con WP-CLI (título, tema Astra y una entrada), prepara `wp-config.php` para el balanceador y exporta la carpeta por NFS con `root_squash`.
+
+![PHP-FPM y exports](img/nfs.png)  
+
 - **scripts/web.sh**: monta la carpeta por NFS (en `/etc/fstab`), configura Nginx, añade la cabecera `X-Servidor` y registra la IP del visitante.
+
+![Montaje NFS y cabecera](img/web.png)  
+
 - **scripts/balanceador.sh**: reparte entre los dos servidores web, deja de enviar peticiones al que cae y registra en `access.log` a qué servidor va cada petición.
+
+![Log del balanceador](img/lb.png)  
 
 ## 4. Reinicio del clúster Galera
 
