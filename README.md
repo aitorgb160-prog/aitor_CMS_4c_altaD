@@ -77,7 +77,7 @@ Si se apagan todas las máquinas, el clúster hay que arrancarlo a mano:
  
 **Solución:** se fijó el `Host` con el puerto al principio de `wp-config.php`. Lo hace el script `nfs.sh`.
  
-```php
+```
 $_SERVER['HTTP_HOST'] = 'localhost:8080';
 ```
 
